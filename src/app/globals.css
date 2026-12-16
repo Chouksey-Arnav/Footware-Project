@@ -1,38 +1,108 @@
 @import "tailwindcss";
 
 /*
- * Atkinson Hyperlegible was designed by the Braille Institute for readers with
- * low vision: every letter is built to be told apart from its neighbors.
- * Self-hosted through Fontsource so the build never needs a network call.
+ * Type: an editorial serif for headlines (Newsreader) over Atkinson
+ * Hyperlegible for everything people actually read. Atkinson was designed by
+ * the Braille Institute so every letter is easy to tell apart for low vision
+ * readers. All fonts are self hosted through Fontsource.
  */
+@import "@fontsource/newsreader/400.css";
+@import "@fontsource/newsreader/500.css";
+@import "@fontsource/newsreader/400-italic.css";
 @import "@fontsource/atkinson-hyperlegible-next/400.css";
-@import "@fontsource/atkinson-hyperlegible-next/400-italic.css";
+@import "@fontsource/atkinson-hyperlegible-next/500.css";
 @import "@fontsource/atkinson-hyperlegible-next/600.css";
 @import "@fontsource/atkinson-hyperlegible-next/700.css";
-@import "@fontsource/atkinson-hyperlegible-next/800.css";
 @import "@fontsource/atkinson-hyperlegible-mono/400.css";
-@import "@fontsource/atkinson-hyperlegible-mono/500.css";
 
 /*
- * Palette. Contrast against --color-ink (the page background):
- *   text 17.9:1, muted 9.6:1, subtle 6.5:1, signal 13.8:1,
- *   line-strong 4.2:1 (form borders need 3:1, WCAG 1.4.11).
- * The signal yellow nods to the yellow of tactile paving at crossings.
+ * Palette. Warm paper by default, a matching dark theme when the system asks
+ * for it. Contrast ratios (text on the lightest and darkest surface it sits
+ * on), checked against WCAG 2.1:
+ *
+ *   light  fg 15.4 to 18.4   muted 6.9 to 8.3   subtle 5.1 to 6.1
+ *          line-strong 3.1 to 3.7 (form borders need 3:1)
+ *   dark   fg 14.2 to 17.1   muted 8.4 to 10.1  subtle 6.2 to 7.5
+ *          line-strong 3.7 to 4.4
+ *   status danger 5.5 to 6.6 light, 7.9 to 9.5 dark;
+ *          success 5.5 to 6.6 light, 10.1 to 12.2 dark
+ *
+ * The yellow "mark" is a nod to the yellow of tactile paving at crossings.
  */
-@theme {
-  --color-ink: #0a0b0d;
-  --color-surface: #121419;
-  --color-surface-2: #1a1d24;
-  --color-line: #262a33;
-  --color-line-strong: #6b7483;
-  --color-text: #f2f4f7;
-  --color-muted: #aeb6c2;
-  --color-subtle: #8c95a3;
-  --color-signal: #ffd43b;
-  --color-signal-hover: #ffe066;
-  --color-danger: #ff9b8f;
-  --color-success: #7ee2a8;
+:root {
+  --canvas: #f4f4ef;
+  --card: #ebebe4;
+  --raised: #ffffff;
+  --fg: #141412;
+  --muted: #4f4f48;
+  --subtle: #63635b;
+  --line: #dcdcd3;
+  --line-strong: #85857b;
+  --cta: #141412;
+  --cta-fg: #f4f4ef;
+  --cta-hover: #2c2c28;
+  --mark: #ffd43b;
+  --mark-fg: #141412;
+  --danger: #b42318;
+  --success: #0e6b3c;
+  --focus: #141412;
+  --tint-sage: #9aa58e;
+  --tint-plum: #8c7088;
+  --tint-umber: #957a5c;
+  --tint-slate: #74889a;
+  --grain-opacity: 0.35;
+  color-scheme: light;
+}
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #0f0f0d;
+    --card: #1a1a17;
+    --raised: #22221e;
+    --fg: #f2f2ec;
+    --muted: #bdbdb3;
+    --subtle: #a2a298;
+    --line: #2e2e29;
+    --line-strong: #7a7a70;
+    --cta: #f2f2ec;
+    --cta-fg: #0f0f0d;
+    --cta-hover: #d9d9d1;
+    --danger: #ff9b8f;
+    --success: #7ee2a8;
+    --focus: #ffd43b;
+    --tint-sage: #3e4639;
+    --tint-plum: #43353f;
+    --tint-umber: #46392b;
+    --tint-slate: #34404a;
+    --grain-opacity: 0.25;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-cta: var(--cta);
+  --color-cta-fg: var(--cta-fg);
+  --color-cta-hover: var(--cta-hover);
+  --color-mark: var(--mark);
+  --color-mark-fg: var(--mark-fg);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-tint-sage: var(--tint-sage);
+  --color-tint-plum: var(--tint-plum);
+  --color-tint-umber: var(--tint-umber);
+  --color-tint-slate: var(--tint-slate);
+}
+
+@theme {
+  --font-serif: "Newsreader", ui-serif, Georgia, "Times New Roman", serif;
   --font-sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui,
     -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, SFMono-Regular,
@@ -69,18 +139,14 @@
 }
 
 @layer base {
-  :root {
-    color-scheme: dark;
-  }
-
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background: var(--color-ink);
-    color: var(--color-text);
+    background: var(--canvas);
+    color: var(--fg);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
     line-height: 1.65;
@@ -88,13 +154,13 @@
   }
 
   ::selection {
-    background: var(--color-signal);
-    color: var(--color-ink);
+    background: var(--mark);
+    color: var(--mark-fg);
   }
 
   /* One focus style everywhere: thick, high contrast, never removed. */
   :focus-visible {
-    outline: 3px solid var(--color-signal);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -117,15 +183,25 @@
   }
 }
 
-/* Truncated dome texture behind the hero, like tactile paving. */
-.tactile-dots {
-  background-image: radial-gradient(
-    circle at center,
-    rgb(255 212 59 / 0.13) 1.6px,
-    transparent 2.2px
-  );
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse 70% 60% at 60% 35%, black, transparent);
+/*
+ * Film grain over the tinted panels, drawn with an inline SVG noise filter so
+ * there's no image to download.
+ */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -149,9 +225,17 @@
 
 @media (prefers-contrast: more) {
   :root {
-    --color-muted: #d5dae1;
-    --color-subtle: #c3c9d2;
-    --color-line: #6b7483;
+    --muted: #2f2f2a;
+    --subtle: #3d3d37;
+    --line: #85857b;
+  }
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --muted: #dedcd4;
+    --subtle: #cfcdc4;
+    --line: #7a7a70;
   }
 }
 
@@ -161,7 +245,7 @@
     outline-color: Highlight;
   }
 
-  .tactile-dots {
+  .grain::before {
     display: none;
   }
 }

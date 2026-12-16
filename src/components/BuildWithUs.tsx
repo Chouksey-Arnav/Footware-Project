@@ -1,13 +1,7 @@
-import {
-  ArrowRightIcon,
-  CheckIcon,
-  ChipIcon,
-  CodeIcon,
-  CubeIcon,
-  MegaphoneIcon,
-} from "@/components/icons";
+import { ArrowRightIcon, CheckIcon, ChipIcon, CodeIcon, CubeIcon, MegaphoneIcon } from "@/components/icons";
 import { JoinLink } from "@/components/JoinLink";
 import { Section } from "@/components/Section";
+import { btnPrimary, card } from "@/components/ui";
 
 const roles = [
   {
@@ -43,7 +37,6 @@ export function BuildWithUs() {
   return (
     <Section
       id="build"
-      eyebrow="Build with us"
       title="We're looking for our first builders."
       lede={
         <p>
@@ -54,41 +47,39 @@ export function BuildWithUs() {
         </p>
       }
     >
-      <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-        <ul className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-3 lg:grid-cols-[1.4fr_1fr]">
+        <ul className="grid gap-3 sm:grid-cols-2">
           {roles.map(({ icon: RoleIcon, title, body }) => (
-            <li
-              key={title}
-              className="rounded-2xl border border-line bg-surface p-6"
-            >
-              <RoleIcon className="size-7 text-signal" />
-              <h3 className="mt-4 text-lg font-bold">{title}</h3>
+            <li key={title} className={`${card} p-7`}>
+              <RoleIcon className="size-7 text-fg" />
+              <h3 className="mt-5 text-lg font-semibold">{title}</h3>
               <p className="mt-1.5 text-muted">{body}</p>
             </li>
           ))}
         </ul>
 
-        <div className="flex flex-col rounded-2xl border border-signal/60 bg-surface-2 p-7 sm:p-8">
-          <h3 className="text-xl font-bold">What joining looks like</h3>
-          <ul className="mt-5 space-y-3.5">
-            {facts.map((fact) => (
-              <li key={fact} className="flex gap-3">
-                <CheckIcon className="mt-1 size-5 shrink-0 text-success" />
-                <span>{fact}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 text-muted">
-            Sign up as a builder and we&apos;ll reach out for a quick 10 minute
-            chat.
-          </p>
-          <JoinLink
-            role="builder"
-            className="group mt-7 inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-full bg-signal px-6 font-bold text-ink transition-colors hover:bg-signal-hover"
-          >
-            Sign up as a builder
-            <ArrowRightIcon className="size-5 transition-transform group-hover:translate-x-0.5" />
-          </JoinLink>
+        <div className="grain flex flex-col rounded-3xl bg-tint-plum p-2">
+          <div className="flex h-full flex-col rounded-[1.25rem] bg-raised p-7 sm:p-8">
+            <h3 className="font-serif text-[1.85rem] leading-tight tracking-[-0.01em]">
+              What joining looks like
+            </h3>
+            <ul className="mt-6 space-y-3.5">
+              {facts.map((fact) => (
+                <li key={fact} className="flex gap-3">
+                  <CheckIcon className="mt-1 size-5 shrink-0 text-success" />
+                  <span>{fact}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-muted">
+              Sign up as a builder and we&apos;ll reach out for a quick 10 minute
+              chat.
+            </p>
+            <JoinLink role="builder" className={`${btnPrimary} group mt-7 self-start`}>
+              Sign up as a builder
+              <ArrowRightIcon className="size-5 transition-transform group-hover:translate-x-0.5" />
+            </JoinLink>
+          </div>
         </div>
       </div>
     </Section>

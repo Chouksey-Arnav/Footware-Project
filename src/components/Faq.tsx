@@ -44,17 +44,22 @@ const faqs: Array<{ q: string; a: ReactNode }> = [
 
 export function Faq() {
   return (
-    <Section id="faq" eyebrow="FAQ" title="Questions, answered honestly.">
+    <Section
+      id="faq"
+      layout="split"
+      title="Common questions"
+      lede={<p>Straight answers on safety, cost, timing, and your data.</p>}
+    >
       {/* Native details/summary: keyboard and screen reader support for free,
           and every answer is readable even without JavaScript. */}
-      <div className="max-w-3xl divide-y divide-line border-y border-line">
+      <div className="divide-y divide-line border-y border-line">
         {faqs.map(({ q, a }) => (
           <details key={q} className="group">
-            <summary className="flex items-center justify-between gap-6 py-5 text-left text-lg font-semibold">
+            <summary className="flex items-center justify-between gap-6 py-5 text-left text-[1.0625rem] font-medium">
               <span>{q}</span>
-              <PlusIcon className="size-6 shrink-0 text-signal transition-transform duration-200 group-open:rotate-45" />
+              <PlusIcon className="size-5 shrink-0 text-fg transition-transform duration-200 group-open:rotate-45" />
             </summary>
-            <div className="pb-6 text-muted">{a}</div>
+            <div className="max-w-prose pb-6 text-muted">{a}</div>
           </details>
         ))}
       </div>

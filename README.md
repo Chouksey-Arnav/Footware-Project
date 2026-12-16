@@ -76,9 +76,10 @@ It lives in memory, so it resets on restart and each serverless instance counts 
 
 The product is for people who are blind, have low vision, or have limited mobility, so the site has to meet that bar first.
 
-- **Contrast:** every text color passes WCAG 2.1 AA on its background, most pass AAA. Body text is 17.9:1, secondary text 9.6:1. Form borders are 3:1 or higher (WCAG 1.4.11). Ratios are noted in `src/app/globals.css`.
-- **Type:** Atkinson Hyperlegible Next, designed by the Braille Institute for low vision readers, self hosted.
-- **Keyboard:** skip link, logical tab order, a thick yellow focus ring on every interactive element, no hover only content, no hidden menus.
+- **Contrast:** every text color passes WCAG 2.1 AA in both light and dark themes, most pass AAA. Body text is 14:1 or better, secondary text 6.9:1 or better. Form borders are 3:1 or higher (WCAG 1.4.11). Ratios are noted in `src/app/globals.css`.
+- **Themes:** warm paper by default, a matching dark theme when the visitor's system asks for it.
+- **Type:** Newsreader serif for headlines, Atkinson Hyperlegible Next (designed by the Braille Institute for low vision readers) for everything people read. Both self hosted.
+- **Keyboard:** skip link, logical tab order, a thick, high contrast focus ring on every interactive element (black in light mode, yellow in dark), no hover only content, no hidden menus.
 - **Screen readers:** labelled landmarks for every section, one `h1` and an ordered heading outline, a real `<title>` and `<desc>` on the illustration, decorative icons hidden.
 - **Form:** real labels, hints tied with `aria-describedby`, `aria-invalid` on errors, an error summary that takes focus and links to each field, a polite live region for progress, focus moved to the confirmation heading on success, and a submit button that stays focusable while sending.
 - **Motion:** looping animations are removed entirely when `prefers-reduced-motion` is on.

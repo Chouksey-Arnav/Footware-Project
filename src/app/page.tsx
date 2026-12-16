@@ -1,4 +1,5 @@
 import { BuildWithUs } from "@/components/BuildWithUs";
+import { ClosingCta } from "@/components/ClosingCta";
 import { Faq } from "@/components/Faq";
 import { Hero } from "@/components/Hero";
 import { HowItWorks } from "@/components/HowItWorks";
@@ -23,6 +24,7 @@ export default function Home() {
         <BuildWithUs />
         <WaitlistSection />
         <Faq />
+        <ClosingCta />
       </main>
       <SiteFooter />
     </>

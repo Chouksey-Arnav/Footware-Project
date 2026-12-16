@@ -1,12 +1,12 @@
 import { CodeIcon, ShoeIcon } from "@/components/icons";
 import { Section } from "@/components/Section";
+import { card } from "@/components/ui";
 import { site } from "@/lib/site";
 
 export function OpenSource() {
   return (
     <Section
       id="open-source"
-      eyebrow="Open source"
       title="Open blueprints now. Finished pairs later."
       lede={
         <p>
@@ -17,18 +17,18 @@ export function OpenSource() {
         </p>
       }
     >
-      <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-2xl border border-line bg-surface p-7 sm:p-8">
-          <CodeIcon className="size-8 text-signal" />
-          <h3 className="mt-5 text-xl font-bold">Build it yourself</h3>
+      <div className="grid gap-3 md:grid-cols-2">
+        <div className={`${card} p-8`}>
+          <CodeIcon className="size-7 text-fg" />
+          <h3 className="mt-6 text-xl font-semibold">Build it yourself</h3>
           <p className="mt-2 text-muted">
             CAD files, schematics, firmware, and a parts list, all public on
             GitHub as soon as they exist.
           </p>
         </div>
-        <div className="rounded-2xl border border-line bg-surface p-7 sm:p-8">
-          <ShoeIcon className="size-8 text-signal" />
-          <h3 className="mt-5 text-xl font-bold">Or wear it ready</h3>
+        <div className={`${card} p-8`}>
+          <ShoeIcon className="size-7 text-fg" />
+          <h3 className="mt-6 text-xl font-semibold">Or wear it ready</h3>
           <p className="mt-2 text-muted">
             Pre-assembled pairs come later, for anyone who just wants shoes that
             work.
@@ -41,16 +41,11 @@ export function OpenSource() {
         designs let anyone check how it works, repair it, and adapt it to their
         own needs.{" "}
         {site.githubUrl ? (
-          <a
-            href={site.githubUrl}
-            className="font-semibold text-signal underline decoration-2 hover:text-signal-hover"
-          >
+          <a href={site.githubUrl} className="font-semibold text-fg underline decoration-2">
             Follow the code on GitHub
           </a>
         ) : (
-          <span className="text-subtle">
-            The GitHub organization is being set up.
-          </span>
+          <span className="text-subtle">The GitHub organization is being set up.</span>
         )}
       </p>
     </Section>

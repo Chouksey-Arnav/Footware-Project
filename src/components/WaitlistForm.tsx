@@ -48,7 +48,7 @@ const isRole = (value: string | null): value is Role =>
   value !== null && (ROLES as readonly string[]).includes(value);
 
 const fieldClass = (invalid: boolean) =>
-  `block w-full rounded-xl border-2 bg-ink px-4 py-3 text-base text-text placeholder:text-subtle transition-colors focus:border-signal ${
+  `block w-full rounded-xl border-2 bg-raised px-4 py-3 text-base text-fg placeholder:text-subtle transition-colors focus:border-fg ${
     invalid ? "border-danger" : "border-line-strong hover:border-muted"
   }`;
 
@@ -218,12 +218,12 @@ export function WaitlistForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-3xl border border-success/50 bg-surface p-7 sm:p-10">
+      <div className="rounded-3xl bg-raised p-7 shadow-[0_1px_2px_rgb(0_0_0/0.05),0_16px_48px_-20px_rgb(0_0_0/0.2)] ring-1 ring-line sm:p-10">
         <CheckIcon className="size-10 text-success" />
         <h3
           ref={successRef}
           tabIndex={-1}
-          className="mt-5 text-3xl font-extrabold tracking-tight"
+          className="mt-5 font-serif text-[2.25rem] leading-tight font-normal tracking-[-0.02em]"
         >
           You&apos;re on the list.
         </h3>
@@ -232,9 +232,9 @@ export function WaitlistForm() {
         </p>
 
         {savedLocally ? (
-          <p className="mt-6 rounded-xl border border-line-strong bg-ink p-4 font-mono text-sm text-muted">
+          <p className="mt-6 rounded-xl border border-line bg-card p-4 font-mono text-sm text-muted">
             Dev mode: no database is connected, so this sign up was saved to{" "}
-            <code className="text-text">.data/waitlist.jsonl</code> on this
+            <code className="text-fg">.data/waitlist.jsonl</code> on this
             machine. The README explains how to connect Supabase or a webhook.
           </p>
         ) : null}
@@ -250,7 +250,7 @@ export function WaitlistForm() {
           <button
             type="button"
             onClick={copyBuilderLink}
-            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-line-strong px-5 font-semibold transition-colors hover:border-text"
+            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-line-strong px-5 font-semibold transition-colors hover:border-fg"
           >
             {copied === "copied" ? (
               <>
@@ -263,7 +263,7 @@ export function WaitlistForm() {
           {copied === "failed" ? (
             <p className="mt-3 text-muted">
               Copying didn&apos;t work in this browser. Here&apos;s the link:{" "}
-              <span className="font-mono break-all text-text">
+              <span className="font-mono break-all text-fg">
                 {`${window.location.origin}/?role=builder#join`}
               </span>
             </p>
@@ -286,14 +286,14 @@ export function WaitlistForm() {
       noValidate
       onSubmit={onSubmit}
       aria-labelledby="join-heading"
-      className="rounded-3xl border border-line bg-surface p-6 sm:p-9"
+      className="rounded-3xl bg-raised p-6 shadow-[0_1px_2px_rgb(0_0_0/0.05),0_16px_48px_-20px_rgb(0_0_0/0.2)] ring-1 ring-line sm:p-9"
     >
       {errorList.length > 0 ? (
         <div
           ref={summaryRef}
           tabIndex={-1}
           aria-labelledby="waitlist-error-summary-title"
-          className="mb-8 rounded-2xl border-2 border-danger bg-ink p-5"
+          className="mb-8 rounded-2xl border-2 border-danger bg-raised p-5"
         >
           <h3
             id="waitlist-error-summary-title"
@@ -324,7 +324,7 @@ export function WaitlistForm() {
       ) : null}
 
       <p className="mb-7 text-muted">
-        Fields marked <span className="font-semibold text-text">optional</span>{" "}
+        Fields marked <span className="font-semibold text-fg">optional</span>{" "}
         can be skipped. Everything else is required.
       </p>
 
@@ -369,7 +369,7 @@ export function WaitlistForm() {
               <label
                 key={option.value}
                 htmlFor={id}
-                className={`flex cursor-pointer gap-3 rounded-xl border-2 bg-ink p-4 transition-colors has-[:checked]:border-signal has-[:checked]:bg-surface-2 ${
+                className={`flex cursor-pointer gap-3 rounded-xl border-2 bg-raised p-4 transition-colors has-[:checked]:border-fg has-[:checked]:bg-card ${
                   errors.role ? "border-danger" : "border-line-strong hover:border-muted"
                 }`}
               >
@@ -384,7 +384,7 @@ export function WaitlistForm() {
                   checked={role === option.value}
                   onChange={() => chooseRole(option.value)}
                   aria-describedby={`${id}-hint`}
-                  className="mt-1 size-5 shrink-0 accent-signal"
+                  className="mt-1 size-5 shrink-0 accent-fg"
                 />
                 <span>
                   <span className="block font-semibold">{option.label}</span>
@@ -400,7 +400,7 @@ export function WaitlistForm() {
 
       {/* Builder only */}
       {role === "builder" ? (
-        <div className="mt-8 space-y-8 rounded-2xl border border-line bg-ink/60 p-5 sm:p-6">
+        <div className="mt-8 space-y-8 rounded-2xl bg-card p-5 sm:p-6">
           <fieldset aria-describedby={errors.skills ? "waitlist-skills-error" : "waitlist-skills-hint"}>
             <legend className="text-lg font-bold">What would you like to work on?</legend>
             <p id="waitlist-skills-hint" className="mt-1 text-muted">
@@ -415,7 +415,7 @@ export function WaitlistForm() {
                   <label
                     key={option.value}
                     htmlFor={id}
-                    className="flex cursor-pointer items-center gap-3 rounded-xl border-2 border-line-strong bg-ink px-4 py-3 transition-colors hover:border-muted has-[:checked]:border-signal"
+                    className="flex cursor-pointer items-center gap-3 rounded-xl border-2 border-line-strong bg-raised px-4 py-3 transition-colors hover:border-muted has-[:checked]:border-fg"
                   >
                     <input
                       id={id}
@@ -430,7 +430,7 @@ export function WaitlistForm() {
                         setSkills(next);
                         revalidate({ skills: next });
                       }}
-                      className="size-5 shrink-0 accent-signal"
+                      className="size-5 shrink-0 accent-fg"
                     />
                     <span>{option.label}</span>
                   </label>
@@ -522,7 +522,7 @@ export function WaitlistForm() {
       {serverError ? (
         <div
           role="alert"
-          className="mt-8 flex items-start gap-3 rounded-2xl border-2 border-danger bg-ink p-4 font-semibold text-danger"
+          className="mt-8 flex items-start gap-3 rounded-2xl border-2 border-danger bg-raised p-4 font-semibold text-danger"
         >
           <AlertIcon className="mt-0.5 size-6 shrink-0" />
           <p>{serverError}</p>
@@ -541,12 +541,12 @@ export function WaitlistForm() {
       <button
         type="submit"
         aria-disabled={submitting}
-        className="mt-6 inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-full bg-signal px-7 text-lg font-bold text-ink transition-colors hover:bg-signal-hover aria-disabled:cursor-progress aria-disabled:opacity-80 sm:w-auto"
+        className="mt-6 inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-full bg-cta px-7 text-lg font-semibold text-cta-fg transition-colors hover:bg-cta-hover aria-disabled:cursor-progress aria-disabled:opacity-80 sm:w-auto"
       >
         {submitting ? (
           <>
             <span
-              className="size-5 animate-spin rounded-full border-[3px] border-ink/30 border-t-ink motion-reduce:animate-none"
+              className="size-5 animate-spin rounded-full border-[3px] border-cta-fg/30 border-t-cta-fg motion-reduce:animate-none"
               aria-hidden="true"
             />
             Joining…
