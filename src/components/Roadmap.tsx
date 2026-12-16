@@ -1,4 +1,5 @@
 import { Section } from "@/components/Section";
+import { card } from "@/components/ui";
 
 type Phase = {
   label: string;
@@ -40,7 +41,6 @@ export function Roadmap() {
   return (
     <Section
       id="roadmap"
-      eyebrow="Roadmap"
       title="Where we are, and what comes next."
       lede={
         <p>
@@ -49,27 +49,27 @@ export function Roadmap() {
         </p>
       }
     >
-      <ol className="relative grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <ol className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
         {phases.map((phase) => (
           <li
             key={phase.label}
             aria-current={phase.current ? "step" : undefined}
-            className={`flex flex-col rounded-2xl border p-7 ${
-              phase.current
-                ? "border-signal bg-surface-2"
-                : "border-line bg-surface"
+            className={`flex flex-col p-7 ${
+              phase.current ? "rounded-3xl bg-raised ring-2 ring-fg" : card
             }`}
           >
             <div className="flex items-center justify-between gap-3">
               <span className="font-mono text-sm text-subtle">{phase.label}</span>
               {phase.current ? (
-                <span className="rounded-full bg-signal px-2.5 py-0.5 font-mono text-xs font-medium text-ink">
+                <span className="rounded-full bg-cta px-3 py-0.5 text-sm font-semibold text-cta-fg">
                   We are here
                 </span>
               ) : null}
             </div>
-            <h3 className="mt-4 text-xl font-bold">{phase.title}</h3>
-            <p className="mt-1 font-mono text-sm text-signal">{phase.timing}</p>
+            <h3 className="mt-6 font-serif text-[1.75rem] leading-tight tracking-[-0.01em]">
+              {phase.title}
+            </h3>
+            <p className="mt-1 text-[0.95rem] font-semibold">{phase.timing}</p>
             <p className="mt-3 text-muted">{phase.body}</p>
           </li>
         ))}

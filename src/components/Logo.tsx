@@ -7,12 +7,7 @@ import { site } from "@/lib/site";
  */
 export function LogoMark({ className = "" }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      className={className}
-      aria-hidden="true"
-      focusable="false"
-    >
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
       <path
         d="M16 12.5c3.1 0 4.4 2.6 4.3 5.6-.1 2.5-1 3.6-1.1 5.6-.1 1.9.6 3.9-.6 5-1.1 1-4.1 1-5.2 0-1.2-1.1-.5-3.1-.6-5-.1-2-1-3.1-1.1-5.6-.1-3 1.2-5.6 4.3-5.6Z"
         fill="currentColor"
@@ -38,9 +33,9 @@ export function LogoMark({ className = "" }: { className?: string }) {
 
 export function Logo() {
   return (
-    <span className="flex items-center gap-2.5">
-      <LogoMark className="size-8 text-signal" />
-      <span className="text-xl font-extrabold tracking-tight text-text">
+    <span className="flex items-center gap-2">
+      <LogoMark className="size-7 text-fg" />
+      <span className="font-serif text-[1.65rem] leading-none font-medium tracking-[-0.02em] text-fg">
         {site.name}
       </span>
     </span>
