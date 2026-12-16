@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/*
+ * Atkinson Hyperlegible was designed by the Braille Institute for readers with
+ * low vision: every letter is built to be told apart from its neighbors.
+ * Self-hosted through Fontsource so the build never needs a network call.
+ */
+@import "@fontsource/atkinson-hyperlegible-next/400.css";
+@import "@fontsource/atkinson-hyperlegible-next/400-italic.css";
+@import "@fontsource/atkinson-hyperlegible-next/600.css";
+@import "@fontsource/atkinson-hyperlegible-next/700.css";
+@import "@fontsource/atkinson-hyperlegible-next/800.css";
+@import "@fontsource/atkinson-hyperlegible-mono/400.css";
+@import "@fontsource/atkinson-hyperlegible-mono/500.css";
+
+/*
+ * Palette. Contrast against --color-ink (the page background):
+ *   text 17.9:1, muted 9.6:1, subtle 6.5:1, signal 13.8:1,
+ *   line-strong 4.2:1 (form borders need 3:1, WCAG 1.4.11).
+ * The signal yellow nods to the yellow of tactile paving at crossings.
+ */
+@theme {
+  --color-ink: #0a0b0d;
+  --color-surface: #121419;
+  --color-surface-2: #1a1d24;
+  --color-line: #262a33;
+  --color-line-strong: #6b7483;
+  --color-text: #f2f4f7;
+  --color-muted: #aeb6c2;
+  --color-subtle: #8c95a3;
+  --color-signal: #ffd43b;
+  --color-signal-hover: #ffe066;
+  --color-danger: #ff9b8f;
+  --color-success: #7ee2a8;
+
+  --font-sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, SFMono-Regular,
+    Menlo, monospace;
+
+  --animate-ping-soft: ping-soft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-wave: wave 2.8s ease-out infinite;
+
+  @keyframes ping-soft {
+    0% {
+      transform: scale(1);
+      opacity: 0.9;
+    }
+    80%,
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
+  @keyframes wave {
+    0% {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    25% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-22px);
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-ink);
+  }
+
+  /* One focus style everywhere: thick, high contrast, never removed. */
+  :focus-visible {
+    outline: 3px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Keeps anchored sections clear of the sticky header. */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* Truncated dome texture behind the hero, like tactile paving. */
+.tactile-dots {
+  background-image: radial-gradient(
+    circle at center,
+    rgb(255 212 59 / 0.13) 1.6px,
+    transparent 2.2px
+  );
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 60% 35%, black, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Looping decoration is hidden entirely instead of frozen mid frame. */
+  .motion-decor {
+    display: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-muted: #d5dae1;
+    --color-subtle: #c3c9d2;
+    --color-line: #6b7483;
+  }
+}
+
+/* Windows High Contrast and other forced color modes. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+
+  .tactile-dots {
+    display: none;
+  }
+}
