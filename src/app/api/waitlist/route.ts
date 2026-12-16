@@ -1,4 +1,5 @@
 import { RateLimiter } from "@/lib/waitlist/rate-limit";
+import { clientKey, readBodyWithLimit } from "@/lib/waitlist/request";
 import {
   toFieldErrors,
   waitlistSchema,
@@ -16,15 +17,6 @@ function json(body: WaitlistResponse, status: number, headers?: HeadersInit) {
     status,
     headers: { "Cache-Control": "no-store", ...headers },
   });
-}
-
-function clientKey(request: Request) {
-  const forwarded = request.headers.get("x-forwarded-for");
-  return (
-    forwarded?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip") ||
-    "unknown"
-  );
 }
 
 /** Rejects cross-site posts. Browsers always send Origin on POST. */
@@ -57,7 +49,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const rate = limiter.check(clientKey(request));
+  const rate = limiter.check(clientKey(request.headers));
   if (!rate.allowed) {
     return json(
       {
@@ -73,9 +65,7 @@ export async function POST(request: Request) {
 
   let raw: unknown;
   try {
-    const text = await request.text();
-    if (text.length > MAX_BODY_BYTES) throw new Error("too large");
-    raw = JSON.parse(text);
+    raw = JSON.parse(await readBodyWithLimit(request, MAX_BODY_BYTES));
   } catch {
     return json(
       { ok: false, error: "bad_request", message: "We couldn't read that request." },

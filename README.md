@@ -44,6 +44,8 @@ Open http://localhost:3000. With no environment variables set, sign ups are save
 | `npm test` | Unit tests (Vitest) for validation, rate limiting, and storage selection |
 | `npm run check` | All of the above, in order |
 
+GitHub Actions runs `npm run check` on every pull request, and CodeQL code scanning runs on pull requests and weekly.
+
 ## Where sign ups go
 
 The form posts to `POST /api/waitlist`, which validates the input, checks a hidden honeypot field, blocks cross site posts, rate limits each address (5 tries per 10 minutes), and then saves the sign up. Storage is chosen by environment variables. Copy `.env.example` to `.env.local` to start.
@@ -68,7 +70,7 @@ To see traction, run `select * from waitlist_counts;` for sign ups by role.
 
 ### A note on the rate limiter
 
-It lives in memory, so it resets on restart and each serverless instance counts separately. That's fine for stopping a single script. If the site ever sees real abuse, swap it for a shared store such as Upstash Redis behind the same `check()` interface.
+It lives in memory, so it resets on restart and each serverless instance counts separately. It keys on the address your host reports (Vercel's own header, `x-real-ip`, or the proxy added end of `x-forwarded-for`), so callers can't dodge it by faking headers, as long as the app sits behind a normal host or proxy. That's fine for stopping a single script. If the site ever sees real abuse, swap it for a shared store such as Upstash Redis behind the same `check()` interface.
 
 ## Accessibility
 
